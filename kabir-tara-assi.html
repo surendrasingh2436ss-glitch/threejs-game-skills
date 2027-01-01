@@ -120,7 +120,12 @@
   <div class="ls" id="loaderSub">3D classroom ban raha hai… bas ek second! 🎬</div>
 </div>
 
-<script>setTimeout(()=>{if(!window.__ready){const s=document.getElementById('loaderSub');if(s)s.textContent='Agar ye ruk gaya hai to page refresh karke dekho. Phir bhi na chale to upar wale preview panel ko tap karke kholo. 🎬';}},9000);</script>
+<script>
+window.addEventListener('error',function(e){try{var s=document.getElementById('loaderSub');if(s)s.textContent='\u26a0 Error: '+(e.message||'unknown')+' \u2014 iska screenshot bhejo, main fix karunga \ud83d\udcf8';}catch(x){}});
+window.addEventListener('unhandledrejection',function(e){try{var s=document.getElementById('loaderSub');if(s)s.textContent='\u26a0 Error: '+(e.reason&&e.reason.message||e.reason||'unknown')+' \u2014 screenshot bhejo \ud83d\udcf8';}catch(x){}});
+try{var __c=document.createElement('canvas');if(!__c.getContext('webgl2')){setTimeout(function(){if(window.__ready)return;var s=document.getElementById('loaderSub');if(s)s.textContent='\u26a0 Is browser/app me 3D (WebGL2) nahi chal raha. Isko Chrome browser me kholo \u2014 wahan pakka chalega.';},1200);}}catch(x){}
+setTimeout(function(){if(!window.__ready){var s=document.getElementById('loaderSub');if(s)s.textContent='Agar ye spinner ruk gaya hai: pehle page refresh karo. Phir bhi ruke to is screen ka screenshot bhejo \ud83d\udcf8';}},9000);
+</script>
 
 
 <script>
